@@ -29,3 +29,8 @@ dist-ssr
 .env.development.local
 .env.test.local
 .env.production.local
+
+# Supabase CLI temporary and generated directories
+supabase/.temp
+supabase/.branches
+

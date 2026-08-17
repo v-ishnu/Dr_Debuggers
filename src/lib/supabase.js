@@ -22,18 +22,43 @@ export const supabase = isSupabaseConfigured
   : null;
 
 /**
+ * Asynchronously triggers email dispatch via Supabase Edge Function without blocking user UX.
+ * @param {'project_inquiry' | 'contact'} type
+ * @param {Object} submission
+ * @param {string} recordId
+ */
+async function triggerEmailNotification(type, submission, recordId) {
+  if (!supabase) return;
+  try {
+    const { error } = await supabase.functions.invoke('send-form-notification', {
+      body: {
+        type,
+        submission,
+        recordId,
+      },
+    });
+
+    if (error) {
+      console.warn('[Notification Warning]: Edge Function dispatch returned non-blocking notice:', error);
+    }
+  } catch (notifyErr) {
+    // Non-blocking catch to ensure database lead remains validly registered
+    console.warn('[Notification Notice]: Notification function execution deferred/offline:', notifyErr);
+  }
+}
+
+/**
  * Submit a project inquiry to Supabase
  * @param {Object} data
  */
 export async function submitProjectInquiry(data) {
-  // Validate basic payload
   if (!data.name || !data.email || !data.message || !data.project_type) {
     return { success: false, error: 'Please fill in all required fields.' };
   }
 
-  // If Supabase is not yet configured, provide a graceful fallback for local development
+  // If Supabase is unconfigured, provide simulation for local testing
   if (!supabase) {
-    console.warn('⚠️ Supabase credentials not configured in .env. Simulating successful submission locally.');
+    console.warn('⚠️ Supabase credentials not configured. Simulating successful submission.');
     await new Promise((resolve) => setTimeout(resolve, 800));
     return { 
       success: true, 
@@ -43,21 +68,25 @@ export async function submitProjectInquiry(data) {
   }
 
   try {
-    const { error } = await supabase.from('project_inquiries').insert([
-      {
-        name: data.name.trim(),
-        email: data.email.trim(),
-        phone: data.phone ? data.phone.trim() : null,
-        company: data.company ? data.company.trim() : null,
-        project_type: data.project_type,
-        project_stage: data.project_stage || null,
-        budget: data.budget || null,
-        timeline: data.timeline || null,
-        message: data.message.trim(),
-        status: 'new',
-        source: 'website_project_inquiry',
-      },
-    ]);
+    const recordId = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : undefined;
+    const insertPayload = {
+      ...(recordId ? { id: recordId } : {}),
+      name: data.name.trim(),
+      email: data.email.trim(),
+      phone: data.phone ? data.phone.trim() : null,
+      company: data.company ? data.company.trim() : null,
+      project_type: data.project_type,
+      project_stage: data.project_stage || null,
+      budget: data.budget || null,
+      timeline: data.timeline || null,
+      message: data.message.trim(),
+      status: 'new',
+      source: 'website_project_inquiry',
+    };
+
+    const { error } = await supabase
+      .from('project_inquiries')
+      .insert([insertPayload]);
 
     if (error) {
       console.error('Supabase project inquiry error:', error);
@@ -66,6 +95,19 @@ export async function submitProjectInquiry(data) {
         error: 'Unable to submit your project brief at this time. Please try again or contact us directly via email.' 
       };
     }
+
+    // Asynchronously trigger team notification email via Edge Function
+    triggerEmailNotification('project_inquiry', {
+      name: insertPayload.name,
+      email: insertPayload.email,
+      phone: insertPayload.phone,
+      company: insertPayload.company,
+      projectType: insertPayload.project_type,
+      projectStage: insertPayload.project_stage,
+      budget: insertPayload.budget,
+      timeline: insertPayload.timeline,
+      message: insertPayload.message,
+    }, recordId);
 
     return { success: true };
   } catch (err) {
@@ -86,9 +128,8 @@ export async function submitContactMessage(data) {
     return { success: false, error: 'Please fill in all required fields.' };
   }
 
-  // Graceful fallback for local development if unconfigured
   if (!supabase) {
-    console.warn('⚠️ Supabase credentials not configured in .env. Simulating successful submission locally.');
+    console.warn('⚠️ Supabase credentials not configured. Simulating successful submission.');
     await new Promise((resolve) => setTimeout(resolve, 800));
     return { 
       success: true, 
@@ -98,17 +139,21 @@ export async function submitContactMessage(data) {
   }
 
   try {
-    const { error } = await supabase.from('contact_submissions').insert([
-      {
-        name: data.name.trim(),
-        email: data.email.trim(),
-        company: data.company ? data.company.trim() : null,
-        subject: data.subject.trim(),
-        message: data.message.trim(),
-        status: 'new',
-        source: 'website_contact',
-      },
-    ]);
+    const recordId = typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : undefined;
+    const insertPayload = {
+      ...(recordId ? { id: recordId } : {}),
+      name: data.name.trim(),
+      email: data.email.trim(),
+      company: data.company ? data.company.trim() : null,
+      subject: data.subject.trim(),
+      message: data.message.trim(),
+      status: 'new',
+      source: 'website_contact',
+    };
+
+    const { error } = await supabase
+      .from('contact_submissions')
+      .insert([insertPayload]);
 
     if (error) {
       console.error('Supabase contact submission error:', error);
@@ -117,6 +162,15 @@ export async function submitContactMessage(data) {
         error: 'Unable to send your message right now. Please try again or reach out directly to contact@drdebuggers.com.' 
       };
     }
+
+    // Asynchronously trigger team notification email via Edge Function
+    triggerEmailNotification('contact', {
+      name: insertPayload.name,
+      email: insertPayload.email,
+      company: insertPayload.company,
+      subject: insertPayload.subject,
+      message: insertPayload.message,
+    }, recordId);
 
     return { success: true };
   } catch (err) {
