@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { navigateToSection } from '../utils/navigation';
 
 export default function Footer({ onNavigate, onOpenProjectModal }) {
   const [utcTime, setUtcTime] = useState('');
@@ -13,21 +14,14 @@ export default function Footer({ onNavigate, onOpenProjectModal }) {
     return () => clearInterval(interval);
   }, []);
 
-  const handleNav = (e, target) => {
-    if (target.startsWith('/')) {
-      e.preventDefault();
-      onNavigate(target);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      if (window.location.pathname !== '/') {
-        e.preventDefault();
-        onNavigate('/');
-        setTimeout(() => {
-          const el = document.querySelector(target);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-      }
-    }
+  const handleRoute = (e, path) => {
+    e.preventDefault();
+    onNavigate(path);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSection = (sectionId) => {
+    navigateToSection(sectionId, window.location.pathname, onNavigate);
   };
 
   const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || 'contact@drdebuggers.com';
@@ -66,65 +60,74 @@ export default function Footer({ onNavigate, onOpenProjectModal }) {
             <ul className="space-y-2 text-dark-muted">
               <li>
                 <a
-                  href="#services"
-                  onClick={(e) => handleNav(e, '#services')}
+                  href="/services"
+                  onClick={(e) => handleRoute(e, '/services')}
                   className="hover:text-signal-orange transition-colors"
                 >
-                  01 // Services
+                  01 // Services Catalog
                 </a>
               </li>
               <li>
-                <a
-                  href="#work"
-                  onClick={(e) => handleNav(e, '#work')}
-                  className="hover:text-signal-orange transition-colors"
+                <button
+                  type="button"
+                  onClick={() => handleSection('work')}
+                  className="hover:text-signal-orange transition-colors text-left"
                 >
                   02 // Selected Work
-                </a>
+                </button>
               </li>
               <li>
-                <a
-                  href="#principles"
-                  onClick={(e) => handleNav(e, '#principles')}
-                  className="hover:text-signal-orange transition-colors"
+                <button
+                  type="button"
+                  onClick={() => handleSection('principles')}
+                  className="hover:text-signal-orange transition-colors text-left"
                 >
                   03 // Engineering Principles
-                </a>
+                </button>
               </li>
               <li>
-                <a
-                  href="#process"
-                  onClick={(e) => handleNav(e, '#process')}
-                  className="hover:text-signal-orange transition-colors"
+                <button
+                  type="button"
+                  onClick={() => handleSection('process')}
+                  className="hover:text-signal-orange transition-colors text-left"
                 >
                   04 // Delivery Process
-                </a>
+                </button>
               </li>
               <li>
-                <a
-                  href="#capabilities"
-                  onClick={(e) => handleNav(e, '#capabilities')}
-                  className="hover:text-signal-orange transition-colors"
+                <button
+                  type="button"
+                  onClick={() => handleSection('capabilities')}
+                  className="hover:text-signal-orange transition-colors text-left"
                 >
                   05 // Capabilities Matrix
-                </a>
+                </button>
               </li>
               <li>
-                <a
-                  href="#faq"
-                  onClick={(e) => handleNav(e, '#faq')}
-                  className="hover:text-signal-orange transition-colors"
+                <button
+                  type="button"
+                  onClick={() => handleSection('about')}
+                  className="hover:text-signal-orange transition-colors text-left"
                 >
-                  06 // Frequently Answered (FAQ)
-                </a>
+                  06 // The Company
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => handleSection('faq')}
+                  className="hover:text-signal-orange transition-colors text-left"
+                >
+                  07 // Frequently Answered (FAQ)
+                </button>
               </li>
               <li>
                 <a
                   href="/contact"
-                  onClick={(e) => handleNav(e, '/contact')}
+                  onClick={(e) => handleRoute(e, '/contact')}
                   className="hover:text-signal-orange transition-colors"
                 >
-                  07 // Contact Desk
+                  08 // Contact Desk
                 </a>
               </li>
             </ul>

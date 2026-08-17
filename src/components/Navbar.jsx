@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { navigateToSection } from '../utils/navigation';
 
 export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -12,31 +13,24 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: 'Services', href: '#services' },
-    { name: 'Work', href: '#work' },
-    { name: 'Principles', href: '#principles' },
-    { name: 'About', href: '#about' },
-    { name: 'FAQ', href: '#faq' },
-    { name: 'Contact', href: '/contact', isRoute: true },
+  const navItems = [
+    { name: 'Services', type: 'route', href: '/services' },
+    { name: 'About', type: 'section', sectionId: 'about' },
+    { name: 'Process', type: 'section', sectionId: 'process' },
+    { name: 'FAQ', type: 'section', sectionId: 'faq' },
+    { name: 'Contact', type: 'route', href: '/contact' },
   ];
 
-  const handleLinkClick = (e, link) => {
+  const handleRouteClick = (e, href) => {
+    e.preventDefault();
     setMobileMenuOpen(false);
-    if (link.isRoute) {
-      e.preventDefault();
-      onNavigate(link.href);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      if (currentPath !== '/') {
-        e.preventDefault();
-        onNavigate('/');
-        setTimeout(() => {
-          const el = document.querySelector(link.href);
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 100);
-      }
-    }
+    onNavigate(href);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleSectionClick = (sectionId) => {
+    setMobileMenuOpen(false);
+    navigateToSection(sectionId, currentPath, onNavigate);
   };
 
   const handleLogoClick = (e) => {
@@ -48,10 +42,11 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${isScrolled
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
+        isScrolled
           ? 'bg-bg/95 backdrop-blur-sm border-b border-ink-border py-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)]'
           : 'bg-transparent py-5 border-b border-transparent'
-        }`}
+      }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
@@ -79,20 +74,34 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6" aria-label="Main Navigation">
-            {navLinks.map((link) => {
-              const isActive = link.isRoute && currentPath === link.href;
-              return (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => handleLinkClick(e, link)}
-                  className={`text-xs uppercase tracking-widest font-mono transition-colors relative py-1 ${isActive
-                      ? 'text-signal-orange font-bold border-b-2 border-signal-orange'
-                      : 'text-ink-muted hover:text-ink hover:border-b-2 hover:border-signal-orange'
+            {navItems.map((item) => {
+              if (item.type === 'route') {
+                const isActive = currentPath === item.href;
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    onClick={(e) => handleRouteClick(e, item.href)}
+                    className={`text-xs uppercase tracking-widest font-mono transition-colors relative py-1 ${
+                      isActive
+                        ? 'text-signal-orange font-bold border-b-2 border-signal-orange'
+                        : 'text-ink-muted hover:text-ink hover:border-b-2 hover:border-signal-orange'
                     }`}
+                  >
+                    {item.name}
+                  </a>
+                );
+              }
+
+              return (
+                <button
+                  key={item.name}
+                  type="button"
+                  onClick={() => handleSectionClick(item.sectionId)}
+                  className="text-xs uppercase tracking-widest font-mono transition-colors relative py-1 text-ink-muted hover:text-ink hover:border-b-2 hover:border-signal-orange focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-orange"
                 >
-                  {link.name}
-                </a>
+                  {item.name}
+                </button>
               );
             })}
           </nav>
@@ -138,17 +147,36 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
               <span>SYSTEMS ONLINE / ACCEPTING CLIENTS</span>
             </div>
             <div className="flex flex-col space-y-3">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => handleLinkClick(e, link)}
-                  className="text-sm font-mono uppercase tracking-wider text-ink hover:text-signal-orange py-1 flex justify-between items-center"
-                >
-                  <span>{link.name}</span>
-                  <span className="text-ink-faint text-xs">→</span>
-                </a>
-              ))}
+              {navItems.map((item) => {
+                if (item.type === 'route') {
+                  const isActive = currentPath === item.href;
+                  return (
+                    <a
+                      key={item.name}
+                      href={item.href}
+                      onClick={(e) => handleRouteClick(e, item.href)}
+                      className={`text-sm font-mono uppercase tracking-wider py-1 flex justify-between items-center ${
+                        isActive ? 'text-signal-orange font-bold' : 'text-ink hover:text-signal-orange'
+                      }`}
+                    >
+                      <span>{item.name}</span>
+                      <span className="text-ink-faint text-xs">→</span>
+                    </a>
+                  );
+                }
+
+                return (
+                  <button
+                    key={item.name}
+                    type="button"
+                    onClick={() => handleSectionClick(item.sectionId)}
+                    className="text-left text-sm font-mono uppercase tracking-wider text-ink hover:text-signal-orange py-1 flex justify-between items-center"
+                  >
+                    <span>{item.name}</span>
+                    <span className="text-ink-faint text-xs">↓</span>
+                  </button>
+                );
+              })}
             </div>
             <div className="pt-2">
               <button

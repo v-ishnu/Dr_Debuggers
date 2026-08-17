@@ -2,7 +2,7 @@ import React from 'react';
 
 export default function About({ onOpenProjectModal }) {
   return (
-    <section id="about" className="py-24 md:py-32 bg-bg-card border-b border-ink-border">
+    <section id="about" className="py-24 md:py-32 bg-bg-card border-b border-ink-border scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}

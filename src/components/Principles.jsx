@@ -3,7 +3,7 @@ import { principles } from '../data/principles';
 
 export default function Principles() {
   return (
-    <section id="principles" className="py-24 md:py-32 bg-dark-bg text-dark-text border-b border-dark-border">
+    <section id="principles" className="py-24 md:py-32 bg-dark-bg text-dark-text border-b border-dark-border scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}

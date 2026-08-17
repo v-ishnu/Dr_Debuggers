@@ -3,7 +3,7 @@ import { techCapabilities } from '../data/techStack';
 
 export default function TechCapabilities() {
   return (
-    <section id="capabilities" className="py-24 md:py-32 bg-bg border-b border-ink-border">
+    <section id="capabilities" className="py-24 md:py-32 bg-bg border-b border-ink-border scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
