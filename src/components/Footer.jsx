@@ -111,11 +111,20 @@ export default function Footer({ onNavigate, onOpenProjectModal }) {
               </li>
               <li>
                 <a
+                  href="#faq"
+                  onClick={(e) => handleNav(e, '#faq')}
+                  className="hover:text-signal-orange transition-colors"
+                >
+                  06 // Frequently Answered (FAQ)
+                </a>
+              </li>
+              <li>
+                <a
                   href="/contact"
                   onClick={(e) => handleNav(e, '/contact')}
                   className="hover:text-signal-orange transition-colors"
                 >
-                  06 // Contact Desk
+                  07 // Contact Desk
                 </a>
               </li>
             </ul>

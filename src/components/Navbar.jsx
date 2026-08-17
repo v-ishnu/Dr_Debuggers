@@ -16,9 +16,8 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
     { name: 'Services', href: '#services' },
     { name: 'Work', href: '#work' },
     { name: 'Principles', href: '#principles' },
-    { name: 'Process', href: '#process' },
-    { name: 'Capabilities', href: '#capabilities' },
     { name: 'About', href: '#about' },
+    { name: 'FAQ', href: '#faq' },
     { name: 'Contact', href: '/contact', isRoute: true },
   ];
 
@@ -49,15 +48,14 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${
-        isScrolled
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-200 ${isScrolled
           ? 'bg-bg/95 backdrop-blur-sm border-b border-ink-border py-3 shadow-[0_2px_12px_rgba(0,0,0,0.04)]'
           : 'bg-transparent py-5 border-b border-transparent'
-      }`}
+        }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          
+
           {/* Brand Mark */}
           <a
             href="/"
@@ -88,11 +86,10 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleLinkClick(e, link)}
-                  className={`text-xs uppercase tracking-widest font-mono transition-colors relative py-1 ${
-                    isActive
+                  className={`text-xs uppercase tracking-widest font-mono transition-colors relative py-1 ${isActive
                       ? 'text-signal-orange font-bold border-b-2 border-signal-orange'
                       : 'text-ink-muted hover:text-ink hover:border-b-2 hover:border-signal-orange'
-                  }`}
+                    }`}
                 >
                   {link.name}
                 </a>

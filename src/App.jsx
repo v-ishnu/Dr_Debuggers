@@ -8,10 +8,14 @@ import Principles from './components/Principles';
 import Process from './components/Process';
 import TechCapabilities from './components/TechCapabilities';
 import About from './components/About';
+import FAQ from './components/FAQ';
 import CTA from './components/CTA';
 import Footer from './components/Footer';
 import ContactModal from './components/ContactModal';
 import ContactPage from './components/ContactPage';
+import ServicesPage from './components/ServicesPage';
+import NotFoundPage from './components/NotFoundPage';
+import { updateSEO } from './lib/seo';
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(
@@ -20,6 +24,12 @@ export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
   const [initialService, setInitialService] = useState('');
 
+  // Synchronize SEO & AEO metadata and structured data
+  useEffect(() => {
+    updateSEO(currentPath);
+  }, [currentPath]);
+
+  // Handle browser back/forward buttons
   useEffect(() => {
     const handlePopState = () => {
       setCurrentPath(window.location.pathname);
@@ -32,6 +42,7 @@ export default function App() {
     if (path !== currentPath) {
       window.history.pushState(null, '', path);
       setCurrentPath(path);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
@@ -45,7 +56,33 @@ export default function App() {
     setInitialService('');
   };
 
-  const isContactPage = currentPath === '/contact';
+  // Render appropriate view based on route
+  const renderContent = () => {
+    switch (currentPath) {
+      case '/':
+      case '':
+        return (
+          <>
+            <Hero onOpenProjectModal={handleOpenModal} />
+            <Intro />
+            <Services onOpenProjectModal={handleOpenModal} />
+            <Work onOpenProjectModal={handleOpenModal} />
+            <Principles />
+            <Process />
+            <TechCapabilities />
+            <About onOpenProjectModal={handleOpenModal} />
+            <FAQ onOpenProjectModal={handleOpenModal} />
+            <CTA onOpenProjectModal={handleOpenModal} />
+          </>
+        );
+      case '/services':
+        return <ServicesPage onOpenProjectModal={handleOpenModal} />;
+      case '/contact':
+        return <ContactPage onOpenProjectModal={handleOpenModal} />;
+      default:
+        return <NotFoundPage onNavigate={handleNavigate} />;
+    }
+  };
 
   return (
     <div className="min-h-screen bg-bg text-ink flex flex-col selection:bg-ink selection:text-white">
@@ -58,21 +95,7 @@ export default function App() {
 
       {/* Main Routed Content */}
       <main id="main-content" className="flex-grow">
-        {isContactPage ? (
-          <ContactPage onOpenProjectModal={handleOpenModal} />
-        ) : (
-          <>
-            <Hero onOpenProjectModal={handleOpenModal} />
-            <Intro />
-            <Services onOpenProjectModal={handleOpenModal} />
-            <Work onOpenProjectModal={handleOpenModal} />
-            <Principles />
-            <Process />
-            <TechCapabilities />
-            <About onOpenProjectModal={handleOpenModal} />
-            <CTA onOpenProjectModal={handleOpenModal} />
-          </>
-        )}
+        {renderContent()}
       </main>
 
       {/* Technical Footer */}

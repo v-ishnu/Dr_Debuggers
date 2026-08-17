@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#0A0A0A" />
+  
+  <!-- Subtle Architectural Grid Pattern -->
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#grid)" />
+  
+  <!-- Outer Border Frame -->
+  <rect x="40" y="40" width="1120" height="550" fill="none" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1"/>
+  
+  <!-- Top Status Badge -->
+  <g transform="translate(80, 90)">
+    <rect x="0" y="0" width="22" height="22" fill="#FF3E00" />
+    <text x="11" y="16" font-family="'JetBrains Mono', monospace" font-size="14" font-weight="900" fill="#FFFFFF" text-anchor="middle">D/</text>
+    <text x="36" y="16" font-family="'Inter', sans-serif" font-size="16" font-weight="700" fill="#FFFFFF" letter-spacing="1">DR. DEBUGGERS</text>
+    <circle cx="210" cy="11" r="4" fill="#00D664" />
+    <text x="222" y="15" font-family="'JetBrains Mono', monospace" font-size="11" fill="#8A8A82" letter-spacing="1.5">SYSTEMS OPERATIONAL</text>
+  </g>
+  
+  <!-- Main Display Headline -->
+  <text x="80" y="240" font-family="'Inter', sans-serif" font-size="54" font-weight="800" fill="#FFFFFF" letter-spacing="-1.5">
+    We build, fix and scale
+  </text>
+  <text x="80" y="305" font-family="'Inter', sans-serif" font-size="54" font-weight="800" fill="#FFFFFF" letter-spacing="-1.5">
+    digital systems.
+  </text>
+  
+  <!-- Subtitle -->
+  <text x="80" y="375" font-family="'Inter', sans-serif" font-size="22" font-weight="400" fill="#8A8A82">
+    IT Solutions, Software Development &amp; Cloud Infrastructure
+  </text>
+  
+  <!-- Core Capabilities Badges -->
+  <g transform="translate(80, 460)">
+    <rect x="0" y="0" width="170" height="42" fill="#141414" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1"/>
+    <text x="85" y="26" font-family="'JetBrains Mono', monospace" font-size="12" fill="#F5F5F2" text-anchor="middle">01 / WEB APPS</text>
+    
+    <rect x="185" y="0" width="170" height="42" fill="#141414" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1"/>
+    <text x="270" y="26" font-family="'JetBrains Mono', monospace" font-size="12" fill="#F5F5F2" text-anchor="middle">02 / MOBILE APPS</text>
+    
+    <rect x="370" y="0" width="170" height="42" fill="#141414" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1"/>
+    <text x="455" y="26" font-family="'JetBrains Mono', monospace" font-size="12" fill="#F5F5F2" text-anchor="middle">03 / BACKEND APIS</text>
+    
+    <rect x="555" y="0" width="170" height="42" fill="#141414" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1"/>
+    <text x="640" y="26" font-family="'JetBrains Mono', monospace" font-size="12" fill="#F5F5F2" text-anchor="middle">04 / CLOUD DEVOPS</text>
+    
+    <rect x="740" y="0" width="170" height="42" fill="#141414" stroke="rgba(255, 255, 255, 0.15)" stroke-width="1"/>
+    <text x="825" y="26" font-family="'JetBrains Mono', monospace" font-size="12" fill="#FF3E00" text-anchor="middle">05 / MAINTENANCE</text>
+  </g>
+  
+  <!-- Bottom URL Tag -->
+  <text x="1080" y="555" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="#8A8A82" text-anchor="end">
+    https://drdebuggers.com
+  </text>
+</svg>
