@@ -7,10 +7,10 @@ export default function ContactPage({ onOpenProjectModal }) {
   const [company, setCompany] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
-  
+
   // Anti-spam honeypot
   const [honeypot, setHoneypot] = useState('');
-  
+
   // State handling
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -82,7 +82,7 @@ export default function ContactPage({ onOpenProjectModal }) {
   return (
     <section className="pt-32 pb-24 md:pt-40 md:pb-32 bg-bg border-b border-ink-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Editorial Section Number / Label */}
         <div className="flex items-center gap-4 mb-8">
           <span className="font-mono text-xs font-bold text-signal-orange">08</span>
@@ -98,17 +98,17 @@ export default function ContactPage({ onOpenProjectModal }) {
             Let's solve something.
           </h1>
           <p className="text-lg sm:text-xl text-ink-muted leading-relaxed font-normal">
-            Have a project, technical problem, or idea you want to discuss? Tell us what you're working on, 
+            Have a project, technical problem, or idea you want to discuss? Tell us what you're working on,
             or reach out to our engineering desk directly.
           </p>
         </div>
 
         {/* 2-Column Split: Contact Information + Form */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-          
+
           {/* Left Column: Direct Contact Information */}
           <div className="lg:col-span-5 space-y-8">
-            
+
             <div className="bg-bg-card border border-ink-border p-6 sm:p-8 space-y-6">
               <div className="flex items-center justify-between pb-4 border-b border-ink-border">
                 <span className="font-mono text-xs font-bold uppercase tracking-wider text-ink">
@@ -138,7 +138,7 @@ export default function ContactPage({ onOpenProjectModal }) {
                 <div className="pt-3 border-t border-ink-border">
                   <span className="text-ink-faint uppercase block mb-1">Location & Coverage</span>
                   <span className="text-ink font-medium block">
-                    Remote-First • Global client collaboration across North America, Europe & APAC.
+                    Remote-First • Global client collaboration across India, Europe & APAC.
                   </span>
                 </div>
 
@@ -181,7 +181,7 @@ export default function ContactPage({ onOpenProjectModal }) {
 
           {/* Right Column: Contact Form */}
           <div className="lg:col-span-7 bg-bg-card border border-ink-border p-6 sm:p-10 shadow-sm">
-            
+
             <div className="flex items-center justify-between pb-6 mb-6 border-b border-ink-border">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-wider text-signal-orange font-bold block mb-1">
@@ -221,7 +221,7 @@ export default function ContactPage({ onOpenProjectModal }) {
             ) : (
               /* Form */
               <form onSubmit={handleSubmit} className="space-y-5">
-                
+
                 {/* Error Banner */}
                 {errorMessage && (
                   <div className="p-3 bg-red-50 border border-red-300 text-red-700 font-mono text-xs">
@@ -258,9 +258,8 @@ export default function ContactPage({ onOpenProjectModal }) {
                         setName(e.target.value);
                         if (validationErrors.name) setValidationErrors({ ...validationErrors, name: null });
                       }}
-                      className={`w-full p-2.5 bg-bg border text-sm font-sans text-ink focus:outline-none focus:border-ink ${
-                        validationErrors.name ? 'border-red-500' : 'border-ink-border'
-                      }`}
+                      className={`w-full p-2.5 bg-bg border text-sm font-sans text-ink focus:outline-none focus:border-ink ${validationErrors.name ? 'border-red-500' : 'border-ink-border'
+                        }`}
                     />
                     {validationErrors.name && (
                       <span className="font-mono text-[11px] text-red-600 mt-1 block">{validationErrors.name}</span>
@@ -281,9 +280,8 @@ export default function ContactPage({ onOpenProjectModal }) {
                         setEmail(e.target.value);
                         if (validationErrors.email) setValidationErrors({ ...validationErrors, email: null });
                       }}
-                      className={`w-full p-2.5 bg-bg border text-sm font-sans text-ink focus:outline-none focus:border-ink ${
-                        validationErrors.email ? 'border-red-500' : 'border-ink-border'
-                      }`}
+                      className={`w-full p-2.5 bg-bg border text-sm font-sans text-ink focus:outline-none focus:border-ink ${validationErrors.email ? 'border-red-500' : 'border-ink-border'
+                        }`}
                     />
                     {validationErrors.email && (
                       <span className="font-mono text-[11px] text-red-600 mt-1 block">{validationErrors.email}</span>
@@ -321,9 +319,8 @@ export default function ContactPage({ onOpenProjectModal }) {
                         setSubject(e.target.value);
                         if (validationErrors.subject) setValidationErrors({ ...validationErrors, subject: null });
                       }}
-                      className={`w-full p-2.5 bg-bg border text-sm font-sans text-ink focus:outline-none focus:border-ink ${
-                        validationErrors.subject ? 'border-red-500' : 'border-ink-border'
-                      }`}
+                      className={`w-full p-2.5 bg-bg border text-sm font-sans text-ink focus:outline-none focus:border-ink ${validationErrors.subject ? 'border-red-500' : 'border-ink-border'
+                        }`}
                     />
                     {validationErrors.subject && (
                       <span className="font-mono text-[11px] text-red-600 mt-1 block">{validationErrors.subject}</span>
@@ -346,9 +343,8 @@ export default function ContactPage({ onOpenProjectModal }) {
                       setMessage(e.target.value);
                       if (validationErrors.message) setValidationErrors({ ...validationErrors, message: null });
                     }}
-                    className={`w-full p-2.5 bg-bg border text-sm font-sans text-ink focus:outline-none focus:border-ink ${
-                      validationErrors.message ? 'border-red-500' : 'border-ink-border'
-                    }`}
+                    className={`w-full p-2.5 bg-bg border text-sm font-sans text-ink focus:outline-none focus:border-ink ${validationErrors.message ? 'border-red-500' : 'border-ink-border'
+                      }`}
                   />
                   {validationErrors.message && (
                     <span className="font-mono text-[11px] text-red-600 mt-1 block">{validationErrors.message}</span>

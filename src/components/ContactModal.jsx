@@ -13,10 +13,10 @@ export default function ContactModal({ isOpen, onClose, initialService = '' }) {
   const [phone, setPhone] = useState('');
   const [company, setCompany] = useState('');
   const [message, setMessage] = useState('');
-  
+
   // Anti-spam honeypot
   const [honeypot, setHoneypot] = useState('');
-  
+
   // Status states
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -135,7 +135,7 @@ export default function ContactModal({ isOpen, onClose, initialService = '' }) {
         className="bg-bg border border-ink-border w-full max-w-3xl shadow-2xl relative text-ink my-8"
         onClick={(e) => e.stopPropagation()}
       >
-        
+
         {/* Modal Header Bar */}
         <div className="bg-ink text-white p-4 sm:p-6 flex items-center justify-between border-b border-dark-border">
           <div className="flex items-center gap-3">
@@ -172,7 +172,7 @@ export default function ContactModal({ isOpen, onClose, initialService = '' }) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              
+
               {/* Option 1: Chat with Team */}
               <div className="border border-ink-border bg-bg-card p-6 flex flex-col justify-between hover:border-ink transition-colors group">
                 <div className="space-y-3">
@@ -277,7 +277,7 @@ export default function ContactModal({ isOpen, onClose, initialService = '' }) {
         {/* View 3: Project Inquiry Form */}
         {activeTab === 'form' && !submitted && (
           <form onSubmit={handleSubmit} className="p-6 sm:p-8 space-y-6">
-            
+
             {/* Top Back link */}
             <div className="flex items-center justify-between border-b border-ink-border pb-3">
               <button
@@ -312,7 +312,7 @@ export default function ContactModal({ isOpen, onClose, initialService = '' }) {
                 onChange={(e) => setHoneypot(e.target.value)}
               />
             </div>
-            
+
             {/* Service Selection */}
             <div>
               <label className="block font-mono text-xs uppercase tracking-wider text-ink font-bold mb-2">
@@ -331,11 +331,10 @@ export default function ContactModal({ isOpen, onClose, initialService = '' }) {
                     type="button"
                     key={svc}
                     onClick={() => setSelectedService(svc)}
-                    className={`p-2.5 text-left border text-xs font-mono transition-colors ${
-                      selectedService === svc
+                    className={`p-2.5 text-left border text-xs font-mono transition-colors ${selectedService === svc
                         ? 'bg-ink text-white border-ink font-bold'
                         : 'bg-bg-card border-ink-border text-ink hover:border-ink'
-                    }`}
+                      }`}
                   >
                     {svc}
                   </button>
@@ -385,16 +384,15 @@ export default function ContactModal({ isOpen, onClose, initialService = '' }) {
                 4. Estimated Budget Bracket
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                {['< $5,000', '$5k - $15k', '$15k - $40k', '$40k+ / Enterprise'].map((b) => (
+                {['< ₹25k', '₹25k - ₹75k', '₹75k - ₹2.5L', '₹2.5L+ / Enterprise'].map((b) => (
                   <button
                     type="button"
                     key={b}
                     onClick={() => setBudget(b)}
-                    className={`p-2 text-center border text-xs font-mono transition-colors ${
-                      budget === b
+                    className={`p-2 text-center border text-xs font-mono transition-colors ${budget === b
                         ? 'bg-ink text-white border-ink font-bold'
                         : 'bg-bg-card border-ink-border text-ink hover:border-ink'
-                    }`}
+                      }`}
                   >
                     {b}
                   </button>
@@ -412,15 +410,14 @@ export default function ContactModal({ isOpen, onClose, initialService = '' }) {
                   type="text"
                   required
                   maxLength={100}
-                  placeholder="e.g. Alex Morgan"
+                  placeholder="e.g. Aryan Kelvyn"
                   value={name}
                   onChange={(e) => {
                     setName(e.target.value);
                     if (validationErrors.name) setValidationErrors({ ...validationErrors, name: null });
                   }}
-                  className={`w-full p-2.5 bg-bg-card border text-sm font-sans text-ink focus:outline-none focus:border-ink ${
-                    validationErrors.name ? 'border-red-500' : 'border-ink-border'
-                  }`}
+                  className={`w-full p-2.5 bg-bg-card border text-sm font-sans text-ink focus:outline-none focus:border-ink ${validationErrors.name ? 'border-red-500' : 'border-ink-border'
+                    }`}
                 />
                 {validationErrors.name && (
                   <span className="font-mono text-[11px] text-red-600 mt-1 block">{validationErrors.name}</span>
@@ -435,15 +432,14 @@ export default function ContactModal({ isOpen, onClose, initialService = '' }) {
                   type="email"
                   required
                   maxLength={120}
-                  placeholder="alex@company.com"
+                  placeholder="example@mail.com"
                   value={email}
                   onChange={(e) => {
                     setEmail(e.target.value);
                     if (validationErrors.email) setValidationErrors({ ...validationErrors, email: null });
                   }}
-                  className={`w-full p-2.5 bg-bg-card border text-sm font-sans text-ink focus:outline-none focus:border-ink ${
-                    validationErrors.email ? 'border-red-500' : 'border-ink-border'
-                  }`}
+                  className={`w-full p-2.5 bg-bg-card border text-sm font-sans text-ink focus:outline-none focus:border-ink ${validationErrors.email ? 'border-red-500' : 'border-ink-border'
+                    }`}
                 />
                 {validationErrors.email && (
                   <span className="font-mono text-[11px] text-red-600 mt-1 block">{validationErrors.email}</span>
@@ -471,7 +467,7 @@ export default function ContactModal({ isOpen, onClose, initialService = '' }) {
                 <input
                   type="tel"
                   maxLength={40}
-                  placeholder="+1 (555) 000-0000"
+                  placeholder="+91 9876543210"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   className="w-full p-2.5 bg-bg-card border border-ink-border text-sm font-sans text-ink focus:outline-none focus:border-ink"
@@ -494,9 +490,8 @@ export default function ContactModal({ isOpen, onClose, initialService = '' }) {
                   setMessage(e.target.value);
                   if (validationErrors.message) setValidationErrors({ ...validationErrors, message: null });
                 }}
-                className={`w-full p-2.5 bg-bg-card border text-sm font-sans text-ink focus:outline-none focus:border-ink ${
-                  validationErrors.message ? 'border-red-500' : 'border-ink-border'
-                }`}
+                className={`w-full p-2.5 bg-bg-card border text-sm font-sans text-ink focus:outline-none focus:border-ink ${validationErrors.message ? 'border-red-500' : 'border-ink-border'
+                  }`}
               />
               {validationErrors.message && (
                 <span className="font-mono text-[11px] text-red-600 mt-1 block">{validationErrors.message}</span>
