@@ -252,7 +252,7 @@ export default function ContactPage({ onOpenProjectModal }) {
                       type="text"
                       required
                       maxLength={100}
-                      placeholder="e.g. Jordan Lee"
+                      placeholder="e.g. Aryan Kelvyn"
                       value={name}
                       onChange={(e) => {
                         setName(e.target.value);
@@ -274,7 +274,7 @@ export default function ContactPage({ onOpenProjectModal }) {
                       type="email"
                       required
                       maxLength={120}
-                      placeholder="jordan@company.com"
+                      placeholder="example@company.com"
                       value={email}
                       onChange={(e) => {
                         setEmail(e.target.value);
