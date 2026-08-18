@@ -1,0 +1,58 @@
+# Dr. Debuggers - Full Context & Documentation
+
+> Dr. Debuggers is a technical engineering partner specializing in custom software development, system refactoring, database hardening, and secure cloud/VPS infrastructure. From startup MVPs to mission-critical maintenance and legacy system rescue, we deliver high-performance, stable software solutions.
+
+## Core Engineering Principles
+Our engineering is guided by four "Discipline" pillars:
+1. **Build with Purpose:** We avoid hype-driven tech stacks and bloated dependencies, selecting battle-tested tools to solve specific problems.
+2. **Solve the Root Problem:** We profile from the data layer to the frontend, fixing structural bottlenecks rather than applying superficial patches.
+3. **Ship Reliably:** We prioritize production reliability, incorporating automated testing and CI/CD pipelines from day zero.
+4. **Maintainable Systems:** We write clean, structured, documented code that ensures longevity and easy onboarding for future engineers.
+
+## Core Services
+- **Web Development:** Next.js, React, TypeScript, and Vite. Building responsive, sub-second web applications, administrative portals, and headless CMS solutions.
+- **Mobile Applications:** Cross-platform development via React Native.
+- **Backend Architecture & APIs:** High-concurrency Node.js microservices, Python automation, and contract-driven REST/GraphQL APIs.
+- **Cloud & DevOps:** Hardened VPS infrastructure (Ubuntu/Linux), Docker containerization, NGINX load balancing, CI/CD with GitHub Actions, and AWS/DigitalOcean provisioning.
+- **Security & Performance:* * Vulnerability hardening, database query tuning, speed audits, and legacy code rescue.
+- **Maintenance:** Ongoing retainers for uptime monitoring, dependency updates, and 24/7 technical support.
+
+## Technical Capabilities Matrix
+
+### Frontend & Interfaces
+- **Frameworks:** React, Next.js (SSR/SSG).
+- **Tooling:** Vite, TypeScript (static type verification).
+- **Styling:** Tailwind CSS, Design Systems.
+
+### Backend & Systems
+- **Runtimes:** Node.js, Python.
+- **Patterns:** Microservices, Event-driven architecture, WebSocket streams.
+- **CMS:** WordPress Enterprise, Headless CMS integration.
+
+### Databases & Storage
+- **Relational:** PostgreSQL (incl. PostGIS), SQLite.
+- **NoSQL/Document:** MongoDB.
+- **Cache/Queue:** Redis (in-memory caching & queues).
+- **Specialized:** Supabase (Auth/Edge), TimescaleDB (Time-series).
+
+### DevOps & Infrastructure
+- **Hosting:** Hardened VPS, AWS, DigitalOcean.
+- **Deployment:** Docker, NGINX, GitHub Actions.
+- **Security:** Cloudflare (DDoS mitigation), SSL/TLS, WAF.
+
+## Engagement Process
+1. **Understand:** Audit and technical discovery (Report & Blueprint).
+2. **Plan:** Architecture & Scope definition (Spec & Milestone Schedule).
+3. **Build:** Modular, type-safe development (Tested Codebase).
+4. **Launch:** Deployment, Hardening, and Cutover.
+5. **Improve:** SLA-backed maintenance and monitoring.
+
+## Operating Standards
+- **Direct Access:** No account managers; clients collaborate directly with the engineers.
+- **Ownership:** 100% IP and source ownership transfer to the client.
+- **Verification:** Every PR undergoes automated linting, security scans, and peer review.
+- **Documentation:** Every API endpoint and DB schema is fully documented.
+
+## Contact
+- **Email:** contact@drdebuggers.com
+- **Website:** https://drdebuggers.com

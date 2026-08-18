@@ -1,0 +1,23 @@
+# Dr. Debuggers
+
+> Dr. Debuggers was founded on a simple observation: modern businesses are overloaded with fragile software, superficial fixes, and overcomplicated SaaS stacks that collapse when real pressure hits.
+
+> We operate as a specialized technical partner. We don't just push code—we investigate the system topology, harden databases, refactor bottlenecks, configure secure VPS infrastructure, and guarantee that your software remains stable under real-world traffic.
+
+> From ambitious startups building their v1 MVP to established companies needing legacy system rescue or mission-critical maintenance, we bring clarity, precision, and engineering discipline to every project.
+
+## Core Services
+
+- [Custom Software & Web Development](https://drdebuggers.com/services): Next.js, full-stack web applications, and API architecture.
+- [Mobile App Development](https://drdebuggers.com/services): Cross-platform iOS and Android solutions.
+- [Cloud & DevOps Services](https://drdebuggers.com/services): AWS cloud architecture, Docker containerization, CI/CD pipelines, and FinOps cost optimization.
+- [UI/UX Design](https://drdebuggers.com/services): Product prototyping, modern web design, and design systems.
+
+## Company & Case Studies
+
+- [About Us](https://drdebuggers.com/about): Company overview, mission, and leadership.
+- [Contact & Consultation](https://drdebuggers.com/contact): Inquiries, project estimates, and partnership requests.
+
+## Optional Resources
+
+- [llms-full.txt](https://drdebuggers.com/llms-full.txt): Detailed documentation and extended company information for LLM context.
