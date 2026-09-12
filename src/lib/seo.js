@@ -234,6 +234,38 @@ export const seoRoutes = {
       ]
     }
   },
+  '/services/bulk-mailing': {
+    title: 'Bulk Mailing Platform (Coming Soon) | Dr. Debuggers',
+    description: 'Upcoming high-volume bulk mailing and email delivery platform engineered by Dr. Debuggers. Scalable sending infrastructure, campaign management, and sender reputation tooling.',
+    canonical: `${SITE_URL}/services/bulk-mailing`,
+    ogType: 'website',
+    robots: 'index, follow',
+    structuredData: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': `${SITE_URL}/services/bulk-mailing#webpage`,
+          url: `${SITE_URL}/services/bulk-mailing`,
+          name: 'Bulk Mailing Platform (Coming Soon) — Dr. Debuggers',
+          description: 'Upcoming high-volume bulk mailing and email delivery platform engineered by Dr. Debuggers.',
+          isPartOf: { '@id': `${SITE_URL}/#website` }
+        },
+        {
+          '@type': 'Service',
+          '@id': `${SITE_URL}/services/bulk-mailing#service`,
+          name: 'Bulk Mailing Platform',
+          serviceType: 'Email Delivery Infrastructure',
+          description: 'Planned high-volume bulk email sending platform with dedicated IP pools, campaign management, automated warm-up schedules, and real-time bounce telemetry.',
+          provider: {
+            '@type': 'Organization',
+            name: 'Dr. Debuggers',
+            url: SITE_URL
+          }
+        }
+      ]
+    }
+  },
   '/contact': {
     title: 'Contact Dr. Debuggers | Start an Engineering Engagement',
     description: 'Get in touch with the Dr. Debuggers engineering desk. Start a project, request an architecture audit, or discuss your technical infrastructure.',

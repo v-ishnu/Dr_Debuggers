@@ -14,6 +14,7 @@ import Footer from './components/Footer';
 import ContactModal from './components/ContactModal';
 import ContactPage from './components/ContactPage';
 import ServicesPage from './components/ServicesPage';
+import BulkMailingPage from './components/BulkMailingPage';
 import NotFoundPage from './components/NotFoundPage';
 import { updateSEO } from './lib/seo';
 
@@ -76,7 +77,9 @@ export default function App() {
           </>
         );
       case '/services':
-        return <ServicesPage onOpenProjectModal={handleOpenModal} />;
+        return <ServicesPage onOpenProjectModal={handleOpenModal} onNavigate={handleNavigate} />;
+      case '/services/bulk-mailing':
+        return <BulkMailingPage onOpenProjectModal={handleOpenModal} onNavigate={handleNavigate} />;
       case '/contact':
         return <ContactPage onOpenProjectModal={handleOpenModal} />;
       default:

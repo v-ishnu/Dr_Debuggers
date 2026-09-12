@@ -1,9 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { navigateToSection } from '../utils/navigation';
+import { serviceSubmenuItems } from '../data/servicesNav.js';
 
 export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
+  const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
+  const dropdownRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,8 +17,27 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Close desktop dropdown on outside click or Escape key
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setServicesDropdownOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setServicesDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
+
   const navItems = [
-    { name: 'Services', type: 'route', href: '/services' },
     { name: 'About', type: 'section', sectionId: 'about' },
     { name: 'Process', type: 'section', sectionId: 'process' },
     { name: 'FAQ', type: 'section', sectionId: 'faq' },
@@ -24,6 +47,7 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
   const handleRouteClick = (e, href) => {
     e.preventDefault();
     setMobileMenuOpen(false);
+    setServicesDropdownOpen(false);
     onNavigate(href);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -74,6 +98,78 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6" aria-label="Main Navigation">
+            {/* Services Dropdown */}
+            <div
+              ref={dropdownRef}
+              className="relative"
+              onMouseEnter={() => setServicesDropdownOpen(true)}
+              onMouseLeave={() => setServicesDropdownOpen(false)}
+            >
+              <button
+                type="button"
+                onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
+                aria-expanded={servicesDropdownOpen}
+                aria-haspopup="true"
+                className={`text-xs uppercase tracking-widest font-mono transition-colors relative py-1 inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-orange ${
+                  currentPath.startsWith('/services')
+                    ? 'text-signal-orange font-bold border-b-2 border-signal-orange'
+                    : 'text-ink-muted hover:text-ink hover:border-b-2 hover:border-signal-orange'
+                }`}
+              >
+                <span>Services</span>
+                <span className={`text-[9px] transition-transform duration-150 ${servicesDropdownOpen ? 'rotate-180 text-signal-orange' : 'text-ink-faint'}`}>
+                  ▾
+                </span>
+              </button>
+
+              {/* Minimalist Services Submenu Panel */}
+              {servicesDropdownOpen && (
+                <div
+                  className="absolute top-full left-0 mt-2 w-72 bg-bg-card border border-ink-border p-2 shadow-lg z-50"
+                  role="menu"
+                  aria-orientation="vertical"
+                >
+                  <div className="space-y-1">
+                    {serviceSubmenuItems.map((sub) => {
+                      const isSubActive = currentPath === sub.href;
+                      return (
+                        <a
+                          key={sub.id}
+                          href={sub.href}
+                          role="menuitem"
+                          onClick={(e) => handleRouteClick(e, sub.href)}
+                          className={`block p-2.5 transition-colors border ${
+                            isSubActive
+                              ? 'bg-bg border-ink-border text-signal-orange font-bold'
+                              : 'border-transparent hover:bg-bg hover:border-ink-border text-ink'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between mb-1">
+                            <span className="font-mono text-xs font-semibold tracking-wide">
+                              {sub.name}
+                            </span>
+                            {sub.status === 'coming-soon' ? (
+                              <span className="font-mono text-[9px] uppercase px-1.5 py-0.5 border border-signal-orange/40 text-signal-orange bg-signal-orange/5 font-bold tracking-wider">
+                                {sub.statusLabel || 'Coming Soon'}
+                              </span>
+                            ) : (
+                              <span className="font-mono text-[10px] text-ink-faint">
+                                {sub.code}
+                              </span>
+                            )}
+                          </div>
+                          <p className="font-sans text-[11px] text-ink-muted leading-snug font-normal line-clamp-1">
+                            {sub.description}
+                          </p>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* General Nav Items */}
             {navItems.map((item) => {
               if (item.type === 'route') {
                 const isActive = currentPath === item.href;
@@ -147,6 +243,51 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
               <span>SYSTEMS ONLINE / ACCEPTING CLIENTS</span>
             </div>
             <div className="flex flex-col space-y-3">
+              
+              {/* Mobile Services Expandable Submenu */}
+              <div className="border-b border-ink-border/60 pb-3">
+                <button
+                  type="button"
+                  onClick={() => setMobileServicesOpen(!mobileServicesOpen)}
+                  aria-expanded={mobileServicesOpen}
+                  className={`w-full text-left text-sm font-mono uppercase tracking-wider py-1 flex justify-between items-center ${
+                    currentPath.startsWith('/services') ? 'text-signal-orange font-bold' : 'text-ink hover:text-signal-orange'
+                  }`}
+                >
+                  <span>Services</span>
+                  <span className="text-ink-faint text-xs font-mono">{mobileServicesOpen ? '−' : '+'}</span>
+                </button>
+
+                {mobileServicesOpen && (
+                  <div className="pl-3 pt-2 space-y-2 border-l-2 border-ink-border ml-1 mt-1">
+                    {serviceSubmenuItems.map((sub) => {
+                      const isSubActive = currentPath === sub.href;
+                      return (
+                        <a
+                          key={sub.id}
+                          href={sub.href}
+                          onClick={(e) => handleRouteClick(e, sub.href)}
+                          className={`text-xs font-mono py-1.5 flex items-center justify-between transition-colors ${
+                            isSubActive ? 'text-signal-orange font-bold' : 'text-ink-muted hover:text-ink'
+                          }`}
+                        >
+                          <div className="flex items-center gap-2">
+                            <span>{sub.name}</span>
+                            {sub.status === 'coming-soon' && (
+                              <span className="font-mono text-[9px] uppercase px-1.5 py-0.2 border border-signal-orange/40 text-signal-orange">
+                                Soon
+                              </span>
+                            )}
+                          </div>
+                          <span className="text-ink-faint text-xs">→</span>
+                        </a>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Remaining Mobile Nav Items */}
               {navItems.map((item) => {
                 if (item.type === 'route') {
                   const isActive = currentPath === item.href;

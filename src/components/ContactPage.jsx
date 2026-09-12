@@ -18,7 +18,7 @@ export default function ContactPage({ onOpenProjectModal }) {
   const [validationErrors, setValidationErrors] = useState({});
 
   const contactEmail = import.meta.env.VITE_CONTACT_EMAIL || 'contact@drdebuggers.com';
-  const telegramHandle = import.meta.env.VITE_TELEGRAM_HANDLE || 'drdebuggers';
+  const telegramHandle = import.meta.env.VITE_TELEGRAM_HANDLE || '@Dr_DebuggersBot';
 
   const validate = () => {
     const errors = {};
