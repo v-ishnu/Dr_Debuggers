@@ -1,5 +1,6 @@
 import React from 'react';
 import Services from './Services';
+import HostingServices from './HostingServices';
 import TechCapabilities from './TechCapabilities';
 import Process from './Process';
 import FAQ from './FAQ';
@@ -15,17 +16,17 @@ export default function ServicesPage({ onOpenProjectModal }) {
             <span className="font-mono text-xs font-bold text-signal-orange">SERVICES</span>
             <div className="h-[1px] w-12 bg-ink-border" />
             <span className="font-mono text-xs uppercase tracking-widest text-ink-muted">
-              Engineering Catalog
+              Engineering & Infrastructure Directory
             </span>
           </div>
 
           <div className="max-w-4xl">
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-ink leading-[1.08] mb-6">
-              IT Solutions & Software Development Services
+              IT Solutions, Software & Hosting Infrastructure
             </h1>
             <p className="text-lg sm:text-xl text-ink-muted leading-relaxed font-normal">
-              We engineer dependable digital systems across web development, cross-platform mobile apps, 
-              scalable APIs, cloud infrastructure, and mission-critical system maintenance.
+              We engineer dependable digital systems: custom web and mobile software, scalable APIs, 
+              NVMe web hosting, Linux & Windows VPS, dedicated bare-metal servers, and production maintenance.
             </p>
           </div>
         </div>
@@ -33,6 +34,9 @@ export default function ServicesPage({ onOpenProjectModal }) {
 
       {/* Services Catalog */}
       <Services onOpenProjectModal={onOpenProjectModal} />
+
+      {/* Hosting & Production Infrastructure Catalog */}
+      <HostingServices />
 
       {/* Capabilities Matrix */}
       <TechCapabilities />

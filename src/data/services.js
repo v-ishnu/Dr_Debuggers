@@ -94,5 +94,23 @@ export const services = [
     ],
     tech: ["Uptime Kuma", "Sentry", "Bespoke Telemetry", "Automated Backups", "SLA Guarantees"],
     leadTime: "Ongoing Retainer"
+  },
+  {
+    id: "07",
+    code: "SVC_HST",
+    title: "Hosting & Cloud Infrastructure",
+    subtitle: "High-speed NVMe web hosting, Linux/Windows VPS, bare-metal servers, and S3 storage.",
+    description: "Enterprise-grade hosting infrastructure backed by ultra-fast NVMe storage, unmetered bandwidth, and robust DDoS mitigation. Directly provision single-domain apps, multi-tenant cPanel clusters, or bare-metal dedicated servers via our hosting platform.",
+    deliverables: [
+      "HestiaCP & cPanel Web Hosting (NVMe, Free SSL, 1-Click Apps)",
+      "High-Performance Linux & Windows VPS (Full Root, DDoS Shield)",
+      "Dedicated Bare-Metal Servers (Intel Xeon & AMD EPYC)",
+      "Managed Databases (MariaDB, PostgreSQL) & Anycast DNS",
+      "S3-Compatible Object Storage & Nextcloud Cloud Drive"
+    ],
+    tech: ["Linux / Debian", "HestiaCP", "cPanel", "NVMe Storage", "AMD EPYC", "S3 Storage", "DDoS Shield"],
+    leadTime: "Instant Provisioning",
+    externalUrl: "https://hosting.drdebuggers.com"
   }
 ];
+

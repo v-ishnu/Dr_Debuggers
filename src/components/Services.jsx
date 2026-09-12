@@ -131,18 +131,41 @@ export default function Services({ onOpenProjectModal }) {
                         </ul>
                       </div>
 
-                      <div className="pt-6 mt-6 border-t border-ink-border flex items-center justify-between">
+                      <div className="pt-6 mt-6 border-t border-ink-border flex flex-wrap items-center justify-between gap-4">
                         <span className="font-mono text-xs text-ink-muted">
                           Typical timeline: <strong className="text-ink">{service.leadTime}</strong>
                         </span>
-                        <button
-                          type="button"
-                          onClick={() => onOpenProjectModal(service.title)}
-                          className="font-mono text-xs font-bold uppercase tracking-wider text-signal-orange hover:text-signal-orange-dark inline-flex items-center gap-1.5 focus:outline-none"
-                        >
-                          <span>Inquire On This Service</span>
-                          <span>→</span>
-                        </button>
+                        {service.externalUrl ? (
+                          <div className="flex items-center gap-4">
+                            <a
+                              href={service.externalUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-mono text-xs font-bold uppercase tracking-wider text-signal-orange hover:text-signal-orange-dark inline-flex items-center gap-1.5 focus:outline-none"
+                            >
+                              <span>View Hosting Platform</span>
+                              <span>↗</span>
+                            </a>
+                            <span className="text-ink-border">/</span>
+                            <button
+                              type="button"
+                              onClick={() => onOpenProjectModal(service.title)}
+                              className="font-mono text-xs uppercase tracking-wider text-ink-muted hover:text-ink inline-flex items-center gap-1.5 focus:outline-none"
+                            >
+                              <span>Inquire</span>
+                              <span>→</span>
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => onOpenProjectModal(service.title)}
+                            className="font-mono text-xs font-bold uppercase tracking-wider text-signal-orange hover:text-signal-orange-dark inline-flex items-center gap-1.5 focus:outline-none"
+                          >
+                            <span>Inquire On This Service</span>
+                            <span>→</span>
+                          </button>
+                        )}
                       </div>
                     </div>
 

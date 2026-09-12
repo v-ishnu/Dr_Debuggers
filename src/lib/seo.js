@@ -3,9 +3,9 @@
  * Optimized for search engines and AI answer engines (Google AI Overviews, Perplexity, Copilot, ChatGPT, Gemini).
  */
 
-import { faqs } from '../data/faq';
+import { faqs } from '../data/faq.js';
 
-export const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://drdebuggers.com';
+export const SITE_URL = import.meta.env?.VITE_SITE_URL || 'https://drdebuggers.com';
 
 const faqStructuredData = {
   '@type': 'FAQPage',
@@ -49,7 +49,11 @@ export const seoRoutes = {
             'Docker & Linux VPS',
             'API Engineering',
             'DevOps & CI/CD',
-            'Security Hardening'
+            'Security Hardening',
+            'Web Hosting & cPanel',
+            'Linux & Windows VPS',
+            'Dedicated Bare-Metal Servers',
+            'Cloud Storage & S3'
           ],
           sameAs: [
             'https://t.me/Dr_DebuggersBot',
@@ -112,6 +116,16 @@ export const seoRoutes = {
                   description: '24/7 uptime telemetry, dependency updates, and guaranteed SLA engineering support.',
                   provider: { '@id': `${SITE_URL}/#organization` }
                 }
+              },
+              {
+                '@type': 'Offer',
+                itemOffered: {
+                  '@type': 'Service',
+                  name: 'Hosting & Production Infrastructure',
+                  description: 'High-speed NVMe web hosting, Linux and Windows VPS servers, bare-metal dedicated servers, and S3-compatible cloud storage.',
+                  provider: { '@id': `${SITE_URL}/#organization` },
+                  url: 'https://hosting.drdebuggers.com'
+                }
               }
             ]
           }
@@ -131,8 +145,8 @@ export const seoRoutes = {
     }
   },
   '/services': {
-    title: 'IT Services & Software Development | Dr. Debuggers',
-    description: 'Explore Dr. Debuggers engineering services: Full-Stack Web Development, Mobile Applications, Backend APIs, Cloud & DevOps, and Technical Maintenance.',
+    title: 'IT Services, Software & Hosting Infrastructure | Dr. Debuggers',
+    description: 'Explore Dr. Debuggers engineering services: Full-Stack Web Development, Mobile Applications, Backend APIs, Cloud & DevOps, NVMe Web Hosting, Linux VPS, and Dedicated Servers.',
     canonical: `${SITE_URL}/services`,
     ogType: 'website',
     robots: 'index, follow',
@@ -141,7 +155,7 @@ export const seoRoutes = {
       '@graph': [
         {
           '@type': 'ItemList',
-          name: 'Dr. Debuggers Engineering Services',
+          name: 'Dr. Debuggers Engineering & Infrastructure Services',
           itemListElement: [
             {
               '@type': 'ListItem',
@@ -201,6 +215,17 @@ export const seoRoutes = {
                 name: 'Technical Support & System Maintenance',
                 description: 'Ongoing engineering supervision, dependency updates, uptime monitoring, and SLA response.',
                 provider: { '@type': 'Organization', name: 'Dr. Debuggers', url: SITE_URL }
+              }
+            },
+            {
+              '@type': 'ListItem',
+              position: 7,
+              item: {
+                '@type': 'Service',
+                name: 'Hosting & Cloud Infrastructure',
+                description: 'Reliable NVMe web hosting, Linux/Windows VPS, bare-metal servers, and S3 object storage.',
+                provider: { '@type': 'Organization', name: 'Dr. Debuggers', url: 'https://hosting.drdebuggers.com' },
+                url: 'https://hosting.drdebuggers.com'
               }
             }
           ]

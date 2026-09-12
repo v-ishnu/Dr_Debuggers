@@ -43,11 +43,11 @@ export const techCapabilities = [
     code: "CAP_04",
     description: "Hardened hosting environments, automated delivery pipelines, and DNS/CDN routing.",
     items: [
+      { name: "Linux / Debian", role: "Hardened VPS & Server OS" },
       { name: "Docker", role: "Reproducible Containers" },
-      { name: "Linux / Ubuntu", role: "Hardened VPS & Server OS" },
-      { name: "NGINX", role: "Reverse Proxy & Load Balancing" },
-      { name: "Cloudflare", role: "DDoS Mitigation & Edge Cache" },
-      { name: "AWS & DigitalOcean", role: "Cloud Provisioning" },
+      { name: "NGINX & HestiaCP", role: "Web Engine & Control Panel" },
+      { name: "Cloudflare & DDoS Shield", role: "Mitigation & Anycast DNS" },
+      { name: "Bare-Metal Dedicated", role: "Intel Xeon & AMD EPYC Nodes" },
       { name: "GitHub Actions", role: "Automated CI/CD Pipelines" }
     ]
   }
