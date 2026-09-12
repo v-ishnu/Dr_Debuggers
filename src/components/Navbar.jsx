@@ -8,6 +8,7 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(true);
   const dropdownRef = useRef(null);
+  const closeTimeoutRef = useRef(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -21,11 +22,19 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        if (closeTimeoutRef.current) {
+          clearTimeout(closeTimeoutRef.current);
+          closeTimeoutRef.current = null;
+        }
         setServicesDropdownOpen(false);
       }
     };
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
+        if (closeTimeoutRef.current) {
+          clearTimeout(closeTimeoutRef.current);
+          closeTimeoutRef.current = null;
+        }
         setServicesDropdownOpen(false);
       }
     };
@@ -34,8 +43,29 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
       document.removeEventListener('keydown', handleKeyDown);
+      if (closeTimeoutRef.current) {
+        clearTimeout(closeTimeoutRef.current);
+      }
     };
   }, []);
+
+  const handleMouseEnter = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setServicesDropdownOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+    }
+    closeTimeoutRef.current = setTimeout(() => {
+      setServicesDropdownOpen(false);
+      closeTimeoutRef.current = null;
+    }, 150);
+  };
 
   const navItems = [
     { name: 'About', type: 'section', sectionId: 'about' },
@@ -46,6 +76,10 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
 
   const handleRouteClick = (e, href) => {
     e.preventDefault();
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
     setMobileMenuOpen(false);
     setServicesDropdownOpen(false);
     onNavigate(href);
@@ -102,12 +136,19 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
             <div
               ref={dropdownRef}
               className="relative"
-              onMouseEnter={() => setServicesDropdownOpen(true)}
-              onMouseLeave={() => setServicesDropdownOpen(false)}
+              onMouseEnter={handleMouseEnter}
+              onMouseLeave={handleMouseLeave}
             >
               <button
                 type="button"
-                onClick={() => setServicesDropdownOpen(!servicesDropdownOpen)}
+                onClick={() => {
+                  if (closeTimeoutRef.current) {
+                    clearTimeout(closeTimeoutRef.current);
+                    closeTimeoutRef.current = null;
+                  }
+                  setServicesDropdownOpen(!servicesDropdownOpen);
+                }}
+                onFocus={handleMouseEnter}
                 aria-expanded={servicesDropdownOpen}
                 aria-haspopup="true"
                 className={`text-xs uppercase tracking-widest font-mono transition-colors relative py-1 inline-flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-signal-orange ${
@@ -122,14 +163,19 @@ export default function Navbar({ currentPath, onNavigate, onOpenProjectModal }) 
                 </span>
               </button>
 
-              {/* Minimalist Services Submenu Panel */}
+              {/* Minimalist Services Submenu Panel with Seamless Hover Bridge */}
               {servicesDropdownOpen && (
                 <div
-                  className="absolute top-full left-0 mt-2 w-72 bg-bg-card border border-ink-border p-2 shadow-lg z-50"
+                  className="absolute top-full left-0 pt-2 w-72 z-50"
                   role="menu"
                   aria-orientation="vertical"
+                  onMouseEnter={handleMouseEnter}
+                  onMouseLeave={handleMouseLeave}
                 >
-                  <div className="space-y-1">
+                  {/* Invisible Hover Bridge connecting trigger to submenu */}
+                  <div className="absolute top-0 left-0 right-0 h-2" aria-hidden="true" />
+
+                  <div className="bg-bg-card border border-ink-border p-2 shadow-lg space-y-1">
                     {serviceSubmenuItems.map((sub) => {
                       const isSubActive = currentPath === sub.href;
                       return (
